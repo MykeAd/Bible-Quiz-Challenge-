@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Good Shepherd • 2026 Teenagers' Bible Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e4b3e 0%, #2d6a4f 50%, #40916c 100%);
+            font-family: Arial, Helvetica, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 24px 20px;
+            min-height: 100vh;
+        }
+
+        .quiz-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fef9ef;
+            border-radius: 70px 70px 50px 50px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            border: 8px solid #f5d98f;
+        }
+
+        /* Header with competition details */
+        .shepherd-header {
+            background: #1e3b2f;
+            color: #ffefc0;
+            text-align: center;
+            padding: 32px 24px 28px;
+            border-bottom: 8px solid #f5d98f;
+        }
+
+        .shepherd-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 4px 4px 0 #0e2b1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .competition-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: #f5d98f;
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #1e3b2f;
+            margin: 10px 0 8px;
+            letter-spacing: 1px;
+        }
+
+        .theme-line {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: #c2a15b;
+            display: inline-block;
+            padding: 8px 32px;
+            border-radius: 50px;
+            margin: 12px 0 6px;
+            color: #1f2e1c;
+        }
+
+        .for-christ {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #ffde9c;
+        }
+
+        /* score bar */
+        .score-bar {
+            background: #ece3cd;
+            padding: 22px 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 4px solid #cfb265;
+        }
+
+        .score-card {
+            background: #1e3b2f;
+            border-radius: 70px;
+            padding: 12px 42px;
+            color: #fae67a;
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: monospace;
+            box-shadow: inset 0 -2px 0 #7e9a6b;
+        }
+
+        .score-card span {
+            color: #f9c74f;
+            font-size: 2.6rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 22px;
+        }
+
+        .btn {
+            font-size: 1.6rem;
+            font-weight: 700;
+            padding: 12px 34px;
+            border: none;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            background: #f5d98f;
+            color: #2b482f;
+            box-shadow: 0 6px 0 #aa8439;
+            font-family: Arial, Helvetica, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #aa8439;
+        }
+
+        .btn-submit {
+            background: #90b882;
+            color: #1f3b2c;
+            box-shadow: 0 6px 0 #557a48;
+        }
+
+        .btn-reset {
+            background: #e2a87a;
+            color: #3b2a1a;
+            box-shadow: 0 6px 0 #a55e36;
+        }
+
+        .part-title {
+            background: #f5d98f;
+            margin: 35px 35px 15px 35px;
+            padding: 15px 28px;
+            border-radius: 60px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #264e3a;
+            display: inline-block;
+            border: 3px solid #c7973f;
+        }
+
+        .questions-area {
+            padding: 15px 35px 45px;
+        }
+
+        .question-card {
+            background: #fffef5;
+            border-radius: 50px;
+            margin-bottom: 28px;
+            padding: 22px 32px;
+            border: 3px solid #ebd28c;
+            transition: 0.1s;
+            box-shadow: 0 8px 0 #d6b45c;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f3b2c;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            flex-wrap: wrap;
+            line-height: 1.4;
+        }
+
+        .q-num {
+            background: #8b5a2b;
+            color: #ffeaaf;
+            border-radius: 50px;
+            padding: 6px 24px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px 42px;
+            padding-left: 18px;
+        }
+
+        .opt-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.35rem;
+            font-weight: 500;
+            background: #f6f2e2;
+            padding: 10px 32px 10px 28px;
+            border-radius: 60px;
+            border: 2px solid #c7a252;
+            cursor: pointer;
+            transition: 0.1s;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .opt-label input[type="radio"] {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2.5px solid #7f612c;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+        }
+
+        .opt-label input[type="radio"]:checked {
+            background: #7f612c;
+            box-shadow: inset 0 0 0 5px white;
+        }
+
+        /* highlight states */
+        .opt-label.correct {
+            background: #c8e6b5;
+            border-color: #2c7732;
+            color: #1a591f;
+            font-weight: 700;
+        }
+
+        .opt-label.wrong {
+            background: #f7cfcf;
+            border-color: #b33c3c;
+            color: #921111;
+            text-decoration: line-through wavy #b33c3c;
+        }
+
+        .footer-message {
+            background: #f0e2bc;
+            margin: 25px 35px 35px;
+            border-radius: 70px;
+            padding: 28px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2b593b;
+            border: 6px solid #efcd7b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 750px) {
+            .question-card {
+                padding: 18px 22px;
+            }
+            .btn {
+                font-size: 1.3rem;
+                padding: 10px 22px;
+            }
+            .score-card {
+                font-size: 1.8rem;
+                padding: 8px 28px;
+            }
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .opt-label {
+                font-size: 1.2rem;
+                padding: 6px 22px;
+            }
+            .part-title {
+                font-size: 1.7rem;
+                margin: 20px 20px 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="shepherd-header">
+        <h1>
+            🐑 THE GOOD SHEPHERD 🐑
+        </h1>
+        <div class="competition-title">
+            📖 Annual Teenagers’ Bible Quiz Competition 2026
+        </div>
+        <div class="theme-line">
+            Organized by Jesus Lamb Family
+        </div>
+        <div class="for-christ">
+            ✝️ Yes! We are for Christ. ✝️
+        </div>
+        <p style="margin-top: 18px; font-size: 1.3rem; font-weight: 500;">(Revised Standard Version)</p>
+    </div>
+
+    <div class="score-bar">
+        <div class="score-card">
+            🌟 SCORE <span id="totalScore">0</span> / 60 🌟
+        </div>
+        <div class="button-group">
+            <button class="btn btn-submit" id="submitQuizBtn">📜 SUBMIT QUIZ</button>
+            <button class="btn btn-reset" id="resetQuizBtn">🧽 RESET ALL</button>
+        </div>
+    </div>
+
+    <div class="questions-area" id="questionsContainer"></div>
+
+    <div id="messageBox" class="footer-message hidden"></div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // QUESTIONS & ANSWERS (based on provided RSV data, 1 Samuel + General)
+    // --------------------------------------------------------------
+    const questions = [
+        // PART 1: 1 Samuel Chapters 1–31 (50 questions)
+        { text: "1. According to 1 Samuel 2:3, who uttered the words, 'The Lord is a God of knowledge, and by him actions are weighed', in a prayer?", options: ["Hannah", "Ruth", "Peninnah", "Shiphrah"], correct: "Hannah" },
+        { text: "2. Where can 'Speak, Lord, for thy servant hears' be found?", options: ["1 Samuel 3:9", "1 Samuel 8:9", "1 Samuel 3:4", "1 Samuel 31:4"], correct: "1 Samuel 3:9" },
+        { text: "3. According to 1 Samuel 31:12-13, where was the body of Saul buried after his death?", options: ["In Egypt", "In Jabesh", "In Gath", "In Naioth"], correct: "In Jabesh" },
+        { text: "4. How many verses are in 1 Samuel Chapter 15?", options: ["35", "36", "42", "39"], correct: "35" },
+        { text: "5. According to 1 Samuel 7:1, what was the name of the place where the ark of the Lord was kept after it was returned by the Philistines?", options: ["Canaan", "Hittite", "Kiriath-jearim", "Gilgal"], correct: "Kiriath-jearim" },
+        { text: "6. According to 1 Samuel 21:10, who was the king of Gath when David fled to the Philistines?", options: ["Gideon", "Achish", "Ahab", "Jesse"], correct: "Achish" },
+        { text: "7. In which verse of the Bible can David's statement, 'The Lord who delivered me from the paw of the lion and from the paw of the bear, will deliver me from the hand of this Philistine', be found?", options: ["1 Samuel 31:9", "1 Samuel 3:8", "1 Samuel 4:6", "1 Samuel 17:37"], correct: "1 Samuel 17:37" },
+        { text: "8. What is the total number of verses in 1 Samuel Chapter 23?", options: ["12", "9", "18", "29"], correct: "29" },
+        { text: "9. According to 1 Samuel 4:1, what are the names of the places where the Philistines gathered to attack Israel?", options: ["Aphek and Ebenezer", "Aphet and Egypt", "Egypt and Damascus", "Moabites and Ebenezer"], correct: "Aphek and Ebenezer" },
+        { text: "10. According to 1 Samuel 31:2, what are the names of three of Saul's sons who were killed in the battle against the Philistines?", options: ["Jonathan, Boaz and Abinadab", "Jonathan, Abinadab and Malchishua", "Hophni, Phinehas and Jonathan", "Jonathan, Joel and Abijah"], correct: "Jonathan, Abinadab and Malchishua" },
+        { text: "11. According to 1 Samuel 2:15-16, how did Eli's sons treat the people's meat offerings, showing their wickedness?", options: ["They took them by prayer", "They took them by distress", "They took them by force", "They took them by Weeping"], correct: "They took them by force" },
+        { text: "12. In which verse of the Bible can the statement, 'Now the Spirit of the LORD departed from Saul, and an evil spirit from the LORD tormented him', be found?", options: ["1 Samuel 3:5", "1 Samuel 31:9", "1 Samuel 8:14", "1 Samuel 16:14"], correct: "1 Samuel 16:14" },
+        { text: "13. According to the Bible, who succeeded Eli as the judge and leader of Israel?", options: ["Samuel", "David", "Nabal", "Joshua"], correct: "Samuel" },
+        { text: "14. According to 1 Samuel 4:1, which nation was the Philistine army fighting against in the battle of Ebenezer?", options: ["The Israelites", "The Egyptians", "The Canaanites", "The Jebusite"], correct: "The Israelites" },
+        { text: "15. According to the Bible, what are the names of two of David's wives, one of whom was Saul's daughter?", options: ["Michal and Deborah", "Mary and Abigail", "Michal and Abigail", "Michal and Hannah"], correct: "Michal and Abigail" },
+        { text: "16. When David fled to Nob, who was the priest serving there, and to whom did he go for help?", options: ["Ahimelech", "Isaiah", "Eliab", "Elimelech"], correct: "Ahimelech" },
+        { text: "17. What is the total number of verses in 1 Samuel Chapter 11, according to the Bible?", options: ["27", "17", "19", "15"], correct: "15" },
+        { text: "18. King Saul became the first king of Israel. Why did the Israelites request a king, leading to Saul's appointment?", options: ["Because the people of Israel asked for a king to lead them, like other nations", "Because the people of Israel asked for Priest to lead them, like other nations", "Because the people of Israel asked for a prophet to lead them, like other kingdoms", "Because the people of Israel asked for a judge to lead them, like other lands"], correct: "Because the people of Israel asked for a king to lead them, like other nations" },
+        { text: "19. ....... and ....... are sons of prophet Eli.", options: ["Aaron and Jehu", "Hophni and Phinehas", "Hophni and Jehu", "Joel and Phinehas"], correct: "Hophni and Phinehas" },
+        { text: "20. Where can 'Am I a dog, that you come to me with sticks?' be found?", options: ["1 Samuel 3:3", "1 Samuel 8:45", "1 Samuel 31:1", "1 Samuel 17:43"], correct: "1 Samuel 17:43" },
+        { text: "21. What did the Lord tell Samuel about Eli's house, regarding the iniquity of Eli's sons?", options: ["That it would not be forgiven", "That he will give strength to his priest", "That the Lord kills and brings to life", "That the Lord your God will make you prosperous"], correct: "That it would not be forgiven" },
+        { text: "22. Who said, 'You come to me with a sword and with a spear and with a javelin, but I come to you in the name of the Lord of hosts'?", options: ["Samuel", "Jonathan", "Goliath", "David"], correct: "David" },
+        { text: "23. What was the name of Elkanah's other wife, the one who had children and rivaled Hannah?", options: ["Abigail", "Tabitha", "Miriam", "Peninnah"], correct: "Peninnah" },
+        { text: "24. What best describes Hannah's song after Samuel's birth, expressing her joy and praise to God?", options: ["A prayer of forgiveness", "A prayer of petition", "A prayer of thanksgiving", "A prayer of intercession"], correct: "A prayer of thanksgiving" },
+        { text: "25. What did Hannah do after weaning Samuel, fulfilling her vow to the Lord?", options: ["She brought him to Gath", "She brought him to Bethlehem", "She brought him to Shiloh", "She brought him to Valley of Elah"], correct: "She brought him to Shiloh" },
+        { text: "26. Who said, 'Has the LORD as great delight in burnt offerings and sacrifices, as in obeying the voice of the LORD? Behold, to obey is better than sacrifice, and to hearken than the fat of rams'?", options: ["David", "Samuel", "Goliath", "Abinadab"], correct: "Samuel" },
+        { text: "27. What was Hannah's prayer to God at Shiloh, given her distress and affliction?", options: ["For a son", "For a mentor", "For a king", "For a man"], correct: "For a son" },
+        { text: "28. What did Hannah name her son, the one she dedicated to the Lord's service?", options: ["Samuel", "David", "Joshua", "John"], correct: "Samuel" },
+        { text: "29. What did Eli think Hannah was doing in the temple when he saw her praying silently?", options: ["Sleeping", "Drunk", "Singing", "Meditating"], correct: "Drunk" },
+        { text: "30. What did Eli's sons, Hophni and Phinehas, do that was evil in the sight of God?", options: ["They helped the poor and needy", "They were faithful servants", "They were corrupt", "They were prophets of God"], correct: "They were corrupt" },
+        { text: "31. What did Eli do when he heard the news that the ark of God has been captured ?", options: ["He prayed for his sons", "He cursed the Philistines", "He wept bitterly", "He fell and broke his neck"], correct: "He fell and broke his neck" },
+        { text: "32. According to 1 Samuel 4:21, what was the name given to the son of Eli's daughter-in-law, the wife of Phinehas?", options: ["Ichabod", "David", "Gideon", "Uriah"], correct: "Ichabod" },
+        { text: "33. According to 1 Samuel 16:1, who was the father of David, the future king of Israel?", options: ["Saul", "Samuel", "Kish", "Jesse"], correct: "Jesse" },
+        { text: "34. According to 1 Samuel 16:11, what was David's occupation when Samuel anointed him as future king?", options: ["Warrior", "Priest", "Musician", "Shepherd"], correct: "Shepherd" },
+        { text: "35. According to 1 Samuel 17:49, who defeated the Philistine giant Goliath in a single combat?", options: ["Saul", "Jonathan", "Abner", "David"], correct: "David" },
+        { text: "36. According to 1 Samuel 18:20, which of Saul's daughters fell in love with David?", options: ["Abigail", "Ahinoam", "Merab", "Michal"], correct: "Michal" },
+        { text: "37. How many verses are in 1 Samuel Chapter 25?", options: ["30", "38", "44", "42"], correct: "44" },
+        { text: "38. According to 1 Samuel 22:1, where did David flee to after leaving Gath?", options: ["Jerusalem", "Hebron", "Mizpeh", "Adullam"], correct: "Adullam" },
+        { text: "39. According to 1 Samuel 25:3, who was Abigail?", options: ["Nabal's wife", "Saul's daughter", "Ahimelech's wife", "Elkanah's wife"], correct: "Nabal's wife" },
+        { text: "40. When Samuel became old, he made his sons judges over Israel. The name of his first-born son was ....... and the name of his second was .......", options: ["Eliab and Shammah", "Joel and Abijah", "Joel and Phinehas", "Jonathan and Abijah"], correct: "Joel and Abijah" },
+        { text: "41. How many daughters did King Saul have?", options: ["1", "2", "3", "4"], correct: "2" },
+        { text: "42. Who said, 'What then is this bleating of the sheep in my ears, and the lowing of the oxen which I hear'?", options: ["Saul", "Jonathan", "Samuel", "David"], correct: "Samuel" },
+        { text: "43. According to 1 Samuel 6:3-4, what did the Philistines send back with the Ark of the Covenant as a guilt offering?", options: ["Gold coins and silver jewels", "Five golden tumors and five golden mice", "A lamb and a goat", "A sack of wheat and a jar of oil"], correct: "Five golden tumors and five golden mice" },
+        { text: "44. According to 1 Samuel 9:1-2, which tribe did King Saul belong to?", options: ["Judah", "Levi", "Ephraim", "Benjamin"], correct: "Benjamin" },
+        { text: "45. According to 1 Samuel 10:23, what was notable about Saul's physical appearance?", options: ["He was the shortest man in Israel", "He had a scar above his eye", "He was as tall as David", "He was taller than any of the people"], correct: "He was taller than any of the people" },
+        { text: "46. Who was the father of David, the future king of Israel?", options: ["Saul", "Samuel", "Boaz", "Jesse"], correct: "Jesse" },
+        { text: "47. Who said, 'Let me give her to him, that she may be a snare for him, and that the hand of the Philistines may be against him'?", options: ["Saul", "Samuel", "David", "Jacob"], correct: "Saul" },
+        { text: "48. According to 1 Samuel 25:2-3, what was Nabal known for being?", options: ["A mighty warrior", "A prophet of God", "A poor shepherd", "A wealthy man"], correct: "A wealthy man" },
+        { text: "49. According to 1 Samuel 22:1-2, who joined David in the cave of Adullam?", options: ["The Philistine army", "King Saul's soldiers", "Only his mighty men", "His family and others"], correct: "His family and others" },
+        { text: "50. What were the Philistines doing as they prepared for battle against Israel?", options: ["They were celebrating a festival", "They were making an alliance with Israel", "They were gathering their crops", "They gathered for war"], correct: "They gathered for war" },
+
+        // PART 2: General Bible knowledge (10 questions)
+        { text: "51. What did Moses throw into the bitter waters of Marah to make them sweet?", options: ["A tree", "A stone", "Salt", "A leaf"], correct: "A tree" },
+        { text: "52. When did an angel of the Lord appear in a dream to Joseph in Egypt, telling him to take the child and his mother to the land of Israel?", options: ["When Jesus was 12 years old", "When Herod died", "When Herod thought not to kill Jesus", "Before Jesus was born"], correct: "When Herod died" },
+        { text: "53. What was the reason the wise men returned to their country by another route without meeting Herod?", options: ["Being warned in a dream not to return to Herod", "Mary and Joseph told them to return to their own country not to Herod", "Prophets warned them not to go to Herod", "Priests warned them not to go to Herod"], correct: "Being warned in a dream not to return to Herod" },
+        { text: "54. For how many years did Noah live on the earth?", options: ["950 years", "850 years", "750 years", "1000 years"], correct: "950 years" },
+        { text: "55. What kind of wood did God mention to Noah to build the ark?", options: ["Cedar wood", "Mahogany wood", "Oak Wood", "Gopher wood"], correct: "Gopher wood" },
+        { text: "56. Where can 'if my people who are called by my name humble themselves, and pray and seek my face, and turn from their wicked ways, then I will hear from heaven, and will forgive their sin and heal their land' be found?", options: ["1 Chronicles 7:14", "2 Chronicles 7:13", "2 Chronicles 7:14", "2 Chronicles 7:10"], correct: "2 Chronicles 7:14" },
+        { text: "57. Where can 'I appeal to you therefore, brethren, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship' be found?", options: ["Romans 12:5", "Hebrews 12:1", "Romans 12:1", "Romans 12:2"], correct: "Romans 12:1" },
+        { text: "58. After Jesus Christ fed the people with five bread and two fishes, how many baskets of leftovers remained?", options: ["13", "10", "12", "20"], correct: "12" },
+        { text: "59. What is the name of the book that contains the messages to the seven churches in Asia?", options: ["Ephesians", "Philippians", "Revelation", "Corinthians"], correct: "Revelation" },
+        { text: "60. What does Isaiah 9:6 describe Jesus as?", options: ["A suffering servant", "A mighty warrior", "Wonderful Counselor, Mighty God", "A prophet without honor"], correct: "Wonderful Counselor, Mighty God" }
+    ];
+
+    // --- state ---
+    let userSelections = new Array(questions.length).fill(null);
+
+    // --- DOM elements ---
+    const container = document.getElementById('questionsContainer');
+    const totalSpan = document.getElementById('totalScore');
+    const messageBox = document.getElementById('messageBox');
+
+    // --- helper: render all questions with highlight ---
+    function renderQuiz() {
+        let html = '';
+        // part 1 heading
+        html += `<div style="margin: 10px 0 5px;"><span class="part-title">🐏 PART 1: 1 SAMUEL (Chapters 1–31)</span></div>`;
+        for (let i = 0; i < 50; i++) {
+            html += generateQuestionCard(i);
+        }
+        // part 2 heading
+        html += `<div style="margin: 30px 0 5px;"><span class="part-title">📖 PART 2: GENERAL BIBLE KNOWLEDGE</span></div>`;
+        for (let i = 50; i < questions.length; i++) {
+            html += generateQuestionCard(i);
+        }
+        container.innerHTML = html;
+
+        // attach event listeners after rendering
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = e.target.value;
+                    userSelections[i] = selectedVal;
+                    updateSingleQuestionHighlight(i);
+                    updateScoreDisplay();
+                });
+            });
+        }
+        updateScoreDisplay();
+    }
+
+    function generateQuestionCard(idx) {
+        const q = questions[idx];
+        const selected = userSelections[idx];
+        let optionsHtml = '';
+        q.options.forEach(opt => {
+            let extraClass = '';
+            if (selected !== null) {
+                if (opt === q.correct) extraClass = 'correct';
+                else if (opt === selected && selected !== q.correct) extraClass = 'wrong';
+            }
+            const checked = (selected === opt) ? 'checked' : '';
+            optionsHtml += `<label class="opt-label ${extraClass}">
+                <input type="radio" name="q${idx}" value="${opt}" ${checked}> ${opt}
+            </label>`;
+        });
+        return `<div class="question-card" id="card-${idx}">
+            <div class="question-text">
+                <span class="q-num">${idx+1}</span> ${q.text}
+            </div>
+            <div class="options">
+                ${optionsHtml}
+            </div>
+        </div>`;
+    }
+
+    function updateSingleQuestionHighlight(idx) {
+        const card = document.getElementById(`card-${idx}`);
+        if (!card) return;
+        const q = questions[idx];
+        const selected = userSelections[idx];
+        const labels = card.querySelectorAll('.opt-label');
+        labels.forEach(label => {
+            const radio = label.querySelector('input'');'
+            const opt = radio.value;
+            label.classList.remove('correct', 'wrong');
+            if (selected !== null) {
+                if (opt === q.correct) label.classList.add('correct');
+                else if (opt === selected && selected !== q.correct) label.classList.add('wrong');
+            }
+        });
+    }
+
+    function updateScoreDisplay() {
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userSelections[i] !== null && userSelections[i] === questions[i].correct) correctCount++;
+        }
+        totalSpan.innerText = correctCount;
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userSelections[i] !== null && userSelections[i] === questions[i].correct) correctCount++;
+        }
+        return correctCount;
+    }
+
+    function showFinalScore() {
+        const score = computeScore();
+        let msg = '';
+        if (score === 60) msg = '🐑✨ PERFECT! YOU ARE A TRUE SHEPHERD OF KNOWLEDGE! ✨🐑';
+        else if (score >= 50) msg = '🌟 AMAZING! THE LORD HAS BLESSED YOUR UNDERSTANDING! 🌟';
+        else if (score >= 40) msg = '📖 GOOD WORK! KEEP STUDYING THE WORD! 📖';
+        else if (score >= 25) msg = '🌾 WELL DONE! EVERY STEP GROWS YOUR FAITH! 🌾';
+        else msg = '💪 KEEP GOING! THE BIBLE IS A TREASURE — KEEP SEARCHING! 💪';
+
+        messageBox.classList.remove('hidden');
+        messageBox.innerHTML = `🏆 ${score} / 60 CORRECT 🏆<br>${msg}`;
+        setTimeout(() => messageBox.classList.add('hidden'), 6000);
+    }
+
+    function resetAll() {
+        userSelections = new Array(questions.length).fill(null);
+        renderQuiz();
+        updateScoreDisplay();
+        messageBox.classList.add('hidden');
+    }
+
+    // --- event listeners ---
+    document.getElementById('submitQuizBtn').addEventListener('click', showFinalScore);
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+
+    // initial render
+    renderQuiz();
+</script>
+</body>
+</html>
